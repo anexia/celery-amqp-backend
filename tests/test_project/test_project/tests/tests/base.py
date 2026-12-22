@@ -5,7 +5,7 @@ from django.conf import settings
 
 from celery.contrib.testing import worker
 
-from test_project import *
+from test_project import celery_app
 
 __all__ = [
     "BaseIntegrationTestCase",

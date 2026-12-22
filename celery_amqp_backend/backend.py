@@ -1,11 +1,14 @@
 import collections
 import kombu
-import socket
 
 from celery import states
 from celery.backends import base
 
-from .exceptions import *
+from .exceptions import (
+    AMQPBacklogLimitExceededException,
+    AMQPWaitEmptyException,
+    AMQPWaitTimeoutException,
+)
 
 
 __all__ = [
@@ -259,7 +262,7 @@ class AMQPBackend(base.BaseBackend):
                     # Drain messages from the connection.
                     try:
                         wait(timeout=timeout)
-                    except socket.timeout:
+                    except TimeoutError:
                         raise self.WaitTimeoutException()
 
                     while results:
@@ -341,10 +344,7 @@ class AMQPBackend(base.BaseBackend):
         :param include_password: Include passwords for the backend (unused for this backend)
         :return: Backend URL representation
         """
-        return "{}.{}://".format(
-            self.__class__.__module__,
-            self.__class__.__qualname__,
-        )
+        return f"{self.__class__.__module__}.{self.__class__.__qualname__}://"
 
     def reload_task_result(self, task_id):
         raise NotImplementedError(

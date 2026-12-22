@@ -1,6 +1,6 @@
 import time
 
-from test_project import *
+from test_project import celery_app
 
 __all__ = [
     "sum_numbers",
