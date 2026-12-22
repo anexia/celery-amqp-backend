@@ -4,6 +4,11 @@ on: [push, pull_request]
 jobs:
   build:
     runs-on: ubuntu-latest
+    services:
+      rabbitmq:
+        image: rabbitmq:3.13
+        ports:
+          - 5672:5672
     strategy:
       fail-fast: false
       matrix:
@@ -31,7 +36,12 @@ jobs:
 
       - name: Run tests with coverage
         run: |
-          coverage run --source='./celery_amqp_backend' -m pytest
+          # prepare Django project: link the test project and manage.py into the root directory
+          ln -s ./tests/test_project/test_project test_project
+          ln -s ./tests/test_project/manage.py manage.py
+
+          # run tests with coverage
+          coverage run --source='./celery_amqp_backend' manage.py test
           coverage xml
 
       - name: Upload coverage to Codecov
