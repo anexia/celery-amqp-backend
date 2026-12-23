@@ -1,9 +1,57 @@
 [build-system]
-requires = [
-    "setuptools>=75",
-    "wheel>=0.44",
-]
+requires = ["setuptools>=75", "wheel", "setuptools_scm[toml]>=8"]
 build-backend = "setuptools.build_meta"
 
-[tool.ruff]
-ignore = ["F403", "F405"]
+[project]
+name = "celery-amqp-backend"
+dynamic = ["version"]
+description = "A rewrite of the original Celery AMQP result backend that supports Celery 5.0 and newer."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Anexia", email = "opensource@anexia-it.com"}]
+urls = {Homepage = "https://github.com/anexia/celery-amqp-backend"}
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "celery>=5.2,<6.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "coverage>=7.13.2",
+  "pytest>=8",
+  "django>=4.2,<6",
+]
+dev = [
+  "pre-commit>=4.5,<4.6",
+]
+build = [
+  "build>=1.4.0",
+  "twine>=6.2.0",
+  "wheel>=0.46.3",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["celery_amqp_backend*"]
+
+[tool.setuptools_scm]
+
+[tool.ruff.lint.per-file-ignores]
+# Package __init__ files re-export the public API with `from .module import *`;
+# every submodule defines __all__, so the surface is explicit even though ruff
+# cannot resolve it across modules.
+"celery_amqp_backend/__init__.py" = ["F403", "F405"]

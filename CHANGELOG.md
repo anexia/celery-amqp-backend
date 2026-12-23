@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-23
+### Changed
+- Moved the package metadata from `setup.py` to `pyproject.toml`
+
+### Removed
+- Removed support for Python 3.9
+
 ## [1.2.0] - 2025-01-08
 ### Added
 - Added support for Celery 5.4
@@ -29,7 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - AMQP result backend for Celery
 
-[Unreleased]: https://github.com/anexia/celery-amqp-backend/compare/1.2.0...HEAD
+[Unreleased]: https://github.com/anexia/celery-amqp-backend/compare/1.3.0...HEAD
+[1.3.0]: https://github.com/anexia/celery-amqp-backend/releases/tag/1.3.0
 [1.2.0]: https://github.com/anexia/celery-amqp-backend/releases/tag/1.2.0
 [1.1.0]: https://github.com/anexia/celery-amqp-backend/releases/tag/1.1.0
 [1.0.0]: https://github.com/anexia/celery-amqp-backend/releases/tag/1.0.0

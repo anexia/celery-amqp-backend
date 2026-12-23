@@ -70,7 +70,6 @@ result_exchange_type = 'direct'
 
 |             | Celery 5.2 | Celery 5.3 | Celery 5.4 |
 |-------------|------------|------------|------------|
-| Python 3.9  | ✓          | ✓          | ✓          |
 | Python 3.10 | ✓          | ✓          | ✓          |
 | Python 3.11 | ✓          | ✓          | ✓          |
 | Python 3.12 | ✗          | ✓          | ✓          |

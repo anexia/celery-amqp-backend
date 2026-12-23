@@ -1,11 +1,17 @@
 import time
 import celery
 
-from celery_amqp_backend import *
+from celery_amqp_backend import AMQPWaitTimeoutException
 
-from test_project.tests.tasks import *
+from test_project.tests.tasks import (
+    add_numbers,
+    add_numbers_slow,
+    combine_dicts,
+    combine_lists,
+    sum_numbers,
+)
 
-from .base import *
+from .base import BaseIntegrationTestCase
 
 __all__ = [
     "BackendTestCase",
